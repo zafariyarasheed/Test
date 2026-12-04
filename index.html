@@ -1438,6 +1438,33 @@
 .lg-or{ text-align:center; font-size:11px; color:var(--muted); margin:2px 0 10px; position:relative; }
 .lg-or span{ background:var(--surface,#fff); padding:0 10px; position:relative; }
 .lg-or:before{ content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--border,#ddd); }
+.rf-hero{ background:linear-gradient(145deg,#0B231D,#1B6B52); color:#fff; border-radius:22px; padding:18px; box-shadow:0 14px 30px rgba(11,35,29,.35); }
+.rf-t{ font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#F3D98B; font-weight:700; }
+.rf-stats{ display:flex; gap:8px; margin:12px 0; }
+.rf-stats div{ flex:1; background:rgba(255,255,255,.09); border-radius:14px; padding:10px 6px; text-align:center; }
+.rf-stats b{ display:block; font-size:24px; font-family:'Fraunces',serif; } .rf-stats span{ font-size:10.5px; opacity:.8; }
+.rf-bd{ margin-bottom:12px; } .rf-bd small{ display:block; font-size:11.5px; opacity:.85; margin-top:4px; }
+.rf-chip{ display:inline-block; background:rgba(243,217,139,.18); color:#F3D98B; border-radius:20px; padding:4px 12px; font-size:12.5px; font-weight:700; margin-bottom:8px; }
+.rf-prog{ height:7px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden; } .rf-prog i{ display:block; height:100%; background:linear-gradient(90deg,#F3D98B,#D69E2E); border-radius:6px; }
+.rf-link{ display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.1); border-radius:12px; padding:8px 8px 8px 12px; margin-bottom:12px; font-size:11.5px; }
+.rf-link span{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .rf-link button{ border:none; background:#F3D98B; color:#0B231D; font-weight:800; border-radius:9px; padding:6px 12px; font-family:inherit; }
+.rf-go{ width:100%; display:flex; align-items:center; justify-content:center; gap:8px; border:none; background:linear-gradient(135deg,#F3D98B,#D69E2E); color:#0B231D; font-weight:800; font-size:15px; padding:14px; border-radius:15px; font-family:inherit; }
+.rf-prize{ background:linear-gradient(135deg,#FFF6D8,#F6E3A1); color:#6B4E0A; border-radius:14px; padding:11px 14px; font-size:13px; font-weight:600; margin-bottom:12px; }
+.rf-tabs{ display:flex; gap:6px; background:var(--surface-2,rgba(0,0,0,.05)); padding:4px; border-radius:14px; margin-bottom:14px; }
+.rf-tabs button{ flex:1; border:none; background:none; padding:9px; border-radius:11px; font-weight:700; font-size:13px; font-family:inherit; color:var(--muted); } .rf-tabs button.on{ background:var(--emerald,#1B6B52); color:#fff; }
+.rf-pod{ display:flex; align-items:flex-end; justify-content:center; gap:8px; margin-bottom:12px; }
+.rf-p{ flex:1; max-width:120px; text-align:center; background:var(--surface,#fff); border:1px solid var(--border); border-radius:16px; padding:12px 6px; }
+.rf-p0{ padding-top:22px; padding-bottom:18px; background:linear-gradient(180deg,#FFF6D8,var(--surface,#fff)); border-color:#E5C15D; }
+.rf-m{ font-size:26px; } .rf-p b{ display:block; font-size:12.5px; margin:4px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .rf-p span{ font-family:'Fraunces',serif; font-size:20px; font-weight:700; color:var(--emerald,#1B6B52); }
+.rf-row{ display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:13px; background:var(--surface,#fff); border:1px solid var(--border); margin-bottom:6px; font-size:13px; flex-wrap:wrap; }
+.rf-row i{ font-style:normal; width:24px; font-weight:800; color:var(--muted); } .rf-row b{ flex:1; min-width:80px; } .rf-row span{ font-size:11px; color:var(--muted); }
+.rf-row.me{ border-color:var(--emerald,#1B6B52); background:rgba(27,107,82,.08); }
+.invite-banner{ background:linear-gradient(135deg,#7A4B0A,#D69E2E) !important; }
+#in-bar{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(86px + env(safe-area-inset-bottom,0px)); width:calc(100% - 24px); max-width:440px; z-index:60; display:flex; align-items:center; gap:10px; padding:10px 10px 10px 12px; border-radius:18px; background:linear-gradient(135deg,#0B231D,#1B6B52); color:#fff; box-shadow:0 12px 30px rgba(11,35,29,.4); animation:inUp .5s ease both; }
+#in-bar img{ width:40px; height:40px; border-radius:11px; }
+#in-bar span{ flex:1; min-width:0; } #in-bar b{ display:block; font-size:14px; } #in-bar small{ display:block; font-size:11px; opacity:.8; margin-top:1px; }
+#in-bar button{ border:none; background:linear-gradient(135deg,#F3D98B,#D69E2E); color:#0B231D; font-weight:800; font-size:14px; padding:11px 18px; border-radius:13px; font-family:inherit; }
+@keyframes inUp{ from{ opacity:0; transform:translate(-50%,20px);} to{ opacity:1; transform:translate(-50%,0);} }
 
 </style>
 </head>
@@ -7251,7 +7278,7 @@ function homeEngageHtml(){
       <span style="flex:1;"><b style="display:block;font-size:13px;">Share with family &amp; friends</b><span style="font-size:11px;opacity:.8;">Send this app on WhatsApp — sadaqah jariyah</span></span>
       ${icon('chevronRight',16,'#fff')}
     </button>`;
-  const a2hs = (!isStandalone() && !p2pLs('dc:hide-a2hs')) ? `<div style="display:flex;align-items:center;gap:10px;margin:0 18px 10px;padding:11px 14px;border-radius:14px;border:1px dashed var(--gold);">
+  const a2hs = false ? `<div style="display:flex;align-items:center;gap:10px;margin:0 18px 10px;padding:11px 14px;border-radius:14px;border:1px dashed var(--gold);">
       <span style="flex:1;font-size:12px;line-height:1.5;"><b>Keep it on your home screen</b><br><span style="color:var(--muted);">Open prayer times in one tap, like a real app.</span></span>
       <button class="btn-primary" style="padding:8px 12px;font-size:12px;" onclick="installApp()">Add</button>
       <button class="iconbtn" aria-label="Hide" onclick="hideA2hs()">${icon('close',14,'var(--muted)')}</button>
@@ -7377,6 +7404,7 @@ function screenHome(){
       </div>
       <button class="qh-banner" onclick="openScreen('qarz')"><span class="qh-bi">${icon('heart',22,'#fff')}</span><span class="qh-bt"><b>Sawab Bank</b><small>Interest-free loans · give or borrow</small></span>${icon('chevronRight',20,'#F3D98B')}</button>
       <button class="qh-banner ab-banner" onclick="openScreen('abooks')"><span class="qh-bi">${icon('volume',22,'#fff')}</span><span class="qh-bt"><b>Audio Books</b><small>Scan QR in your book and listen</small></span>${icon('chevronRight',20,'#F3D98B')}</button>
+      <button class="qh-banner invite-banner" onclick="openScreen('invite')"><span class="qh-bi">${icon('users',22,'#fff')}</span><span class="qh-bt"><b>Invite &amp; Win</b><small>Share the app · see who is on top</small></span>${icon('chevronRight',20,'#F3D98B')}</button>
     </div>
 
     <div class="section-title">More</div>
@@ -9153,6 +9181,7 @@ function renderApp(){
   else if(appScreen.name==='halalcheck') content = screenHalal();
   else if(appScreen.name==='qarz') content = screenQarz();
   else if(appScreen.name==='abooks') content = screenAbooks();
+  else if(appScreen.name==='invite') content = screenInvite();
   else if(appScreen.name==='travel') content = screenTravel();
   else if(appScreen.name==='tour') content = screenTour();
   else if(appScreen.name==='tbook') content = screenTbook();
@@ -9456,6 +9485,8 @@ function renderAdmin(){
   else if(adminSection==='updates') html = adminUpdates();
   else if(adminSection==='qh') html = adminQh();
   else if(adminSection==='abooks') html = adminAbooks();
+  else if(adminSection==='invite') html = adminInvite();
+  else if(adminSection==='install') html = adminInstall();
   else if(adminSection==='pools') html = adminPools();
   else if(adminSection==='settings') html = adminSettings();
   document.getElementById('admin-main').innerHTML = `<div class="screen-anim">${html}</div>`;
@@ -11798,6 +11829,16 @@ service cloud.firestore {
     match /notices/{id} {
       allow read: if signedIn();
       allow write: if isStaff();
+    }
+    match /refs/{code} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
+    }
+    match /refEvents/{dev} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['code','at','joined']) && request.resource.data.joined == false;
+      allow update: if request.auth != null && resource.data.joined == false && request.resource.data.joined == true && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joined','uid']);
     }
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
@@ -17048,7 +17089,9 @@ function abPostClean(pages){
 }
 function abQuality(pages){
   const all = pages.join(''), letters = (all.match(/[A-Za-z\u0600-\u06FF\u0750-\u077F\u0900-\u097F]/g)||[]).length, bad = (all.match(/[\uE000-\uF8FF\uFFFD]/g)||[]).length, digits = (all.match(/[0-9\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g)||[]).length, tot = all.replace(/\s/g,'').length||1;
-  return { letters, avg:letters/Math.max(1,pages.length), bad:bad/tot, digits:digits/tot, poor: letters/Math.max(1,pages.length) < 40 || bad/tot > 0.08 || digits/tot > 0.5 };
+  const arab = (all.match(/[\u0600-\u06FF\u0750-\u077F]/g)||[]).length; let junk = false;
+  if(arab > 150 && arab > letters*0.5){ const SW = new Set('کے کی کا کو کہ ہے ہیں میں اور سے نے پر یہ وہ تھا تھی تھے ہو گا گی ایک بھی نہیں جو اس ان لیے ہی تو کر کیا جاتا ہم آپ صلی علیہ وسلم اللہ في من على إلى أن ما لا هذا الله عن إن كان'.split(' ')); const w = all.split(/[\s.,،؛:!؟()\-]+/).filter(x=>x.length>0); let hit = 0; w.forEach(x=>{ if(SW.has(x.replace(/[\u064B-\u065F\u0670]/g,''))) hit++; }); junk = w.length > 40 && hit/w.length < 0.14; }
+  return { letters, avg:letters/Math.max(1,pages.length), bad:bad/tot, digits:digits/tot, junk, poor: junk || letters/Math.max(1,pages.length) < 40 || bad/tot > 0.08 || digits/tot > 0.5 };
 }
 function abSplitPaste(txt){
   const paras = txt.replace(/\r/g,'').split(/\n{2,}/).map(s=>s.trim()).filter(Boolean), pages = []; let cur = '';
@@ -17080,7 +17123,7 @@ async function abAdd(){
         pages = abPostClean(await abExtract(buf, (i,n)=>abProg('Reading page '+i+' of '+n+'...')));
         const q = abQuality(pages);
         if(q.poor){
-          if(confirm('The words in this PDF could not be read properly (old Urdu/Hindi font, or scanned pages). Read it with OCR instead? It takes a few minutes and needs internet.')){
+          if(confirm('The words in this PDF are NOT being read correctly (old Urdu/Hindi font such as InPage, or scanned pages) - the voice would read nonsense. Read it with OCR instead? (Recommended. Takes a few minutes, needs internet.)')){
             if(lang==='auto'){ const a = (prompt('Book language for OCR: ur (Urdu), hi (Hindi), en (English), ar (Arabic)', 'ur')||'').trim().toLowerCase(); if(!AB_OCR[a]){ abProg(''); showToast('Cancelled'); AB.loading = false; return; } lang = a; }
             pages = abPostClean(await abOcr(buf, lang, (i,n)=>abProg('OCR: page '+i+' of '+n+' (slow, keep this open)...')));
           }
@@ -17096,6 +17139,16 @@ async function abAdd(){
     if(buf) AB.bufs[id] = buf;
     persistData(); abProg(''); showToast('Book added - '+pages.length+' pages'); renderAdmin(); abEdit(id, 1, abQuality(pages));
   }catch(e){ abProg(''); showToast('Could not add: '+(e.message||e)); }
+  AB.loading = false;
+}
+async function abRescan(id, f){
+  const b = abBook(id); if(!b || !f) return; if(AB.loading) return; AB.loading = true;
+  try{
+    const buf = await f.arrayBuffer(); let lang = b.lang; if(!AB_OCR[lang]) lang = 'ur';
+    const pages = abPostClean(await abOcr(buf, lang, (i,n)=>abProg('OCR: page '+i+' of '+n+' (slow, keep this open)...')));
+    const chars = pages.reduce((x,p)=>x+p.length, 0); if(!pages.length || chars < 20){ abProg(''); showToast('OCR found no text'); AB.loading = false; return; }
+    await abSaveText(id, pages); b.pages = pages.length; b.chars = chars; b.hasPdf = true; delete ABC[id]; AB.bufs[id] = buf; persistData(); abProg(''); showToast('Re-read done - '+pages.length+' pages'); renderAdmin(); abEdit(id, 1, abQuality(pages));
+  }catch(e){ abProg(''); showToast('OCR failed: '+(e.message||e)); }
   AB.loading = false;
 }
 async function abDelete(id){
@@ -17184,7 +17237,9 @@ async function abEdit(id, page, fresh){
   const b = abBook(id); if(!b) return; abFont(b.lang); page = Math.min(Math.max(1, page||1), b.pages);
   let pages; try{ pages = await abLoad(id); }catch(e){ showToast('Could not load the text'); return; }
   abModal(`<div class="modal-head"><h3>${escapeHtml(b.title)}</h3></div><div class="modal-body" style="padding:6px 18px 14px;">
-    ${fresh?`<div class="qv-warn" style="margin:0 0 10px;${fresh.poor?'':'background:rgba(47,133,90,.12);color:#276749;'}">${fresh.poor?'⚠ This text looks wrong (symbols or only numbers). Delete the book and add it again with "Scanned PDF (OCR)" ticked, or paste the text.':'✓ Book added. This is exactly what will be read. Check it - if it looks wrong, delete the book and use OCR.'}</div>`:''}
+    ${fresh?`<div class="qv-warn" style="margin:0 0 10px;${fresh.poor?'':'background:rgba(47,133,90,.12);color:#276749;'}">${fresh.poor?'⚠ This text looks wrong (mixed-up words, symbols or only numbers) - the voice would read nonsense. Use "Re-read with OCR" below, or paste the correct text.':'✓ Book added. This is exactly what will be read. Check it - if it looks wrong, delete the book and use OCR.'}</div>`:''}
+    <div style="margin:0 0 10px;"><label style="font-size:12px;color:var(--muted);">Pages NOT to read (cover, index, ads) - e.g. 1-3, 30</label><input style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:12px;margin-top:4px;font-family:inherit;background:var(--surface);color:var(--text);" value="${escapeHtml((abBook(id)||{}).skip||'')}" onchange="abSetSkip('${id}',this.value)" placeholder="1-3, 30"></div>
+    <label class="btn-ghost" style="display:block;text-align:center;margin:0 0 10px;font-weight:700;cursor:pointer;">🔍 Re-read this book with OCR (choose the PDF)<input type="file" accept=".pdf,application/pdf" hidden onchange="abRescan('${id}',this.files[0])"></label>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><button class="btn-ghost" onclick="abEdit('${id}',${page-1})">‹</button><b style="flex:1;text-align:center;">Page ${page} of ${b.pages}</b><button class="btn-ghost" onclick="abEdit('${id}',${page+1})">›</button></div>
     <textarea id="ab-edit-t" ${b.lang==='ur'||b.lang==='ar'?'dir="rtl" class="ab-urdu"':''} style="width:100%;height:240px;padding:10px;border-radius:12px;border:1px solid var(--paper-line);font-size:14px;line-height:1.7;box-sizing:border-box;">${escapeHtml(pages[page-1]||'')}</textarea>
     <div style="font-size:11.5px;color:var(--muted);margin:6px 0;">Fix wrong words or broken lines. The listener reads exactly this text.</div>
@@ -17219,6 +17274,8 @@ function adminAbooks(){
     <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;">PDFs must contain real text (not photos of pages). The text is read inside this phone/browser, so it needs internet only to load the PDF reader once.</div>`)}
   ${card('3. QR placement', `<div style="display:flex;gap:8px;flex-wrap:wrap;"><select style="${inp}flex:1;min-width:140px;" onchange="abSetQr('pos',this.value)">${[['tr','Top right'],['tl','Top left'],['br','Bottom right'],['bl','Bottom left']].map(x=>`<option value="${x[0]}" ${o.pos===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><select style="${inp}flex:1;min-width:140px;" onchange="abSetQr('size',this.value)">${[[52,'Small'],[64,'Medium'],[80,'Large']].map(x=>`<option value="${x[0]}" ${o.size===x[0]?'selected':''}>${x[1]} QR</option>`).join('')}</select></div>`)}
   ${card('4. Pronunciation fixes', `<div style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:8px;">Tell the voice how to say a word. One per line: <b>written = spoken</b>. Symbols like ﷺ and ﷻ are already handled in every language.</div><textarea id="ab-pron" style="${inp}height:90px;" placeholder="e.g.&#10;SAW = sallallahu alaihi wasallam&#10;Qur'an = kuraan">${escapeHtml((DATA.settings||{}).abPron||'')}</textarea><button class="btn-primary" onclick="abPronSave()">Save</button>`)}
+  ${card('6. Do not read these', `<div style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:8px;">Only the book's own words are read. Links, emails, phone numbers and copyright / ISBN lines are skipped automatically. To skip more (a website name, a publisher's slogan, a repeated line), write one word or line per row. Any line containing it is not read or shown.</div><textarea id="ab-skip" style="${inp}height:80px;" placeholder="e.g.&#10;Visit our website&#10;Free PDF download">${escapeHtml((DATA.settings||{}).abSkip||'')}</textarea><button class="btn-primary" onclick="abSkipSave()">Save</button>`)}
+  ${abTtsCard(inp, card)}
   ${abBooks().length ? abBooks().map(b=>`<div class="ba-card" style="max-width:640px;margin-bottom:12px;"><div style="display:flex;justify-content:space-between;gap:8px;"><div><b style="font-size:15px;">${escapeHtml(b.title)}</b><div style="font-size:12px;color:var(--muted);">${escapeHtml(b.author||'')} ${b.author?'· ':''}${({hi:'Hindi',ur:'Urdu',en:'English',ar:'Arabic'})[b.lang]||''} · ${b.pages} pages${b.pdfKey?' · PDF published ('+(b.pdfSize/1048576).toFixed(1)+' MB)':''}${b.pdfUrl?' · PDF link set':''}</div></div></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"><button class="pn-mini" onclick="abOpen('${b.id}',1)">▶ Listen</button><button class="pn-mini" onclick="abQrPdf('${b.id}')">QR PDF</button><button class="pn-mini" onclick="abQrSheet('${b.id}')">QR sheet</button><button class="pn-mini" onclick="abPublishPdf('${b.id}')">${b.pdfKey?'Re-publish':'Publish'} PDF for users</button><button class="pn-mini" onclick="abSetPdfLink('${b.id}')">${b.pdfUrl?'Change link':'Set link'}</button>${b.pdfKey?`<button class="pn-mini" onclick="abUnpublishPdf('${b.id}')">Unpublish</button>`:''}<button class="pn-mini" onclick="abPreviewQr('${b.id}')">Preview QR</button><button class="pn-mini" onclick="abEdit('${b.id}',1)">Edit text</button><button class="pn-mini" style="color:var(--ruby);" onclick="abDelete('${b.id}')">Delete</button></div></div>`).join('') : '<div class="fb-note" style="max-width:640px;">No books yet. Add one above - then tap "QR PDF" to get your PDF with a QR on every page.</div>'}`;
 }
@@ -17262,8 +17319,21 @@ function abStatsHtml(){
 }
 
 /* ---------- listener: speech ---------- */
+function abSkipPhrases(){ return String((DATA.settings||{}).abSkip||'').split('\n').map(x=>x.trim().toLowerCase()).filter(x=>x.length>1); }
+function abSkipPage(b, n){ const v = String((b&&b.skip)||''); if(!v.trim()) return false; return v.split(/[,،;\s]+/).some(p=>{ const m = /^(\d+)(?:\s*[-\u2013]\s*(\d+))?$/.exec(p.trim()); return m && n>=+m[1] && n<=+(m[2]||m[1]); }); }
+/* keep only the book's own words: drop links, emails, copyright/ISBN/publisher lines and the admin's "do not read" phrases */
+function abOnlyBook(t){
+  const ph = abSkipPhrases();
+  return String(t).split('\n').filter(l=>{
+    const x = l.trim(), lc = x.toLowerCase(); if(!x) return true;
+    if(ph.some(p=>lc.includes(p))) return false;
+    if(/^(https?:\/\/|www\.)\S+$/i.test(x) || /^\S+@\S+\.\S+$/.test(x) || /^[+\d][\d\s()-]{7,}$/.test(x)) return false;
+    if(x.length<110 && /(\u00A9|copyright|all rights reserved|\bisbn\b|printed (in|by)|first (edition|published)|\u0633\u0631\u0648\u0631\u0642\u06CC|\u0627\u0634\u0627\u0639\u062A)/i.test(x)) return false;
+    return true;
+  }).join('\n').replace(/https?:\/\/\S+|www\.\S+|\b[\w.+-]+@[\w-]+\.[\w.-]+\b/gi,' ');
+}
 function abSents(t){
-  const out = []; (String(t).match(/[^.!?\u0964\u06D4\u061F\n]+[.!?\u0964\u06D4\u061F]*/g)||[]).forEach(s=>{
+  t = abOnlyBook(t); const out = []; (String(t).match(/[^.!?\u0964\u06D4\u061F\n]+[.!?\u0964\u06D4\u061F]*/g)||[]).forEach(s=>{
     s = s.trim(); if(!s) return;
     while(s.length>190){ let k = s.lastIndexOf(' ', 190); if(k<60) k = 190; out.push(s.slice(0,k).trim()); s = s.slice(k).trim(); }
     if(s) out.push(s);
@@ -17272,6 +17342,55 @@ function abSents(t){
 }
 function abCancel(){ const P = AB.P; try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} if(P && P.audio){ try{ P.audio.onended = null; P.audio.onerror = null; P.audio.pause(); }catch(e){} P.audio = null; } }
 function abNoVoice(lang){ return !!window.speechSynthesis && speechSynthesis.getVoices().length>0 && !abVoiceList(lang).length; }
+const AB_TTS_V = {
+  azure:{ ur:['ur-IN-GulNeural','ur-IN-SalmanNeural','ur-IN'], hi:['hi-IN-SwaraNeural','hi-IN-MadhurNeural','hi-IN'], en:['en-IN-NeerjaNeural','en-IN-PrabhatNeural','en-IN'], ar:['ar-SA-ZariyahNeural','ar-SA-HamedNeural','ar-SA'] },
+  google:{ ur:['ur-IN-Wavenet-A','ur-IN-Wavenet-B','ur-IN'], hi:['hi-IN-Neural2-A','hi-IN-Neural2-B','hi-IN'], en:['en-IN-Neural2-A','en-IN-Neural2-B','en-IN'], ar:['ar-XA-Wavenet-A','ar-XA-Wavenet-B','ar-XA'] }
+};
+function abTts(){ const t = (DATA.settings||{}).abTts; return t && t.key && t.prov ? t : null; }
+function abPremium(P){ return !!abTts() && !P.premiumFailed && (P.engine==='premium' || P.engine==='auto'); }
+const AB_AUD = { map:new Map() };
+async function abFetchAudio(text, lang){
+  const k = abTts(); if(!k) throw new Error('no key'); const key = k.prov+'|'+k.gender+'|'+lang+'|'+text;
+  if(AB_AUD.map.has(key)) return AB_AUD.map.get(key);
+  const v = (AB_TTS_V[k.prov]||{})[lang] || AB_TTS_V[k.prov].en, vi = k.gender==='male' ? 1 : 0;
+  const pr = (async()=>{
+    let blob;
+    if(k.prov==='azure'){
+      const r = await fetch('https://'+(k.region||'centralindia')+'.tts.speech.microsoft.com/cognitiveservices/v1', { method:'POST', headers:{ 'Ocp-Apim-Subscription-Key':k.key, 'Content-Type':'application/ssml+xml', 'X-Microsoft-OutputFormat':'audio-24khz-48kbitrate-mono-mp3' }, body:'<speak version="1.0" xml:lang="'+v[2]+'"><voice name="'+v[vi]+'">'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</voice></speak>' });
+      if(!r.ok) throw new Error('Azure '+r.status); blob = await r.blob();
+    } else {
+      const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize?key='+encodeURIComponent(k.key), { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ input:{ text }, voice:{ languageCode:v[2], name:v[vi] }, audioConfig:{ audioEncoding:'MP3' } }) });
+      if(!r.ok) throw new Error('Google '+r.status); const j = await r.json(); const bin = atob(j.audioContent), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); blob = new Blob([u], { type:'audio/mpeg' });
+    }
+    return URL.createObjectURL(blob);
+  })();
+  AB_AUD.map.set(key, pr); pr.catch(()=>AB_AUD.map.delete(key));
+  if(AB_AUD.map.size > 14){ const f = AB_AUD.map.keys().next().value; AB_AUD.map.get(f).then(u=>URL.revokeObjectURL(u)).catch(()=>{}); AB_AUD.map.delete(f); }
+  return pr;
+}
+function abSaveTts(){
+  DATA.settings = DATA.settings||{}; const g = id=>(document.getElementById(id)||{}).value||'';
+  DATA.settings.abTts = g('tts-key').trim() ? { prov:g('tts-prov'), key:g('tts-key').trim(), region:g('tts-region').trim()||'centralindia', gender:g('tts-gender') } : null;
+  persistData(); showToast(DATA.settings.abTts ? 'Premium voice saved' : 'Premium voice turned off'); renderAdmin();
+}
+async function abTtsTest(){
+  abSaveTts(); const k = abTts(); if(!k){ return; }
+  const L = (document.getElementById('tts-lang')||{}).value||'ur', T = { ur:'السلام علیکم، یہ آپ کی کتاب کی آواز کا نمونہ ہے۔', hi:'अस्सलामु अलैकुम, यह आपकी किताब की आवाज़ का नमूना है।', en:'Assalamu alaikum, this is a sample of your book voice.', ar:'السلام عليكم، هذا نموذج لصوت كتابك.' };
+  try{ showToast('Loading sample...'); const u = await abFetchAudio(T[L], L); new Audio(u).play(); }catch(e){ showToast('Test failed: '+(e.message||e)+' - check the key, region and that the Text-to-Speech API is enabled'); }
+}
+function abSkipSave(){ DATA.settings = DATA.settings||{}; DATA.settings.abSkip = (document.getElementById('ab-skip').value||'').trim(); persistData(); showToast('Saved'); }
+function abSetSkip(id, v){ const b = abBook(id); if(!b) return; b.skip = String(v||'').trim(); persistData(); showToast(b.skip ? 'These pages will be skipped' : 'No pages skipped'); }
+function abTtsCard(inp, card){
+  const k = (DATA.settings||{}).abTts||{};
+  return card('5. Premium voice (best quality)', `<div style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:8px;">Natural human-like Urdu / Hindi / English / Arabic voices. Create a free key at <b>Azure Speech</b> (500,000 characters free per month) or <b>Google Cloud Text-to-Speech</b>, then paste it here. When set, listeners use it automatically.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><select id="tts-prov" style="${inp}flex:1;min-width:130px;"><option value="azure" ${k.prov==='azure'?'selected':''}>Azure Speech</option><option value="google" ${k.prov==='google'?'selected':''}>Google Cloud TTS</option></select>
+    <select id="tts-gender" style="${inp}flex:1;min-width:110px;"><option value="female" ${k.gender!=='male'?'selected':''}>Female voice</option><option value="male" ${k.gender==='male'?'selected':''}>Male voice</option></select></div>
+    <input id="tts-key" style="${inp}" placeholder="Paste the API key" value="${escapeHtml(k.key||'')}">
+    <input id="tts-region" style="${inp}" placeholder="Azure region (e.g. centralindia, eastus) - Azure only" value="${escapeHtml(k.region||'')}">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button class="btn-primary" onclick="abSaveTts()">Save</button><select id="tts-lang" style="${inp}width:auto;margin:6px 0 10px;"><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="en">English</option><option value="ar">Arabic</option></select><button class="btn-ghost" onclick="abTtsTest()">▶ Test voice</button></div>
+    <div class="qv-warn" style="margin:8px 0 0;">Anyone who inspects the app can see this key. In Google Cloud / Azure, restrict it to your website address and set a spending limit. Leave the key empty to turn this off.</div>`);
+}
+function abPFail(P, my){ if(AB.P===P && my===P.tok && P.playing){ P.premiumFailed = true; P.audio = null; showToast('Premium voice failed (key, internet or limit) - using the normal voice'); abSpeak(); } }
 function abOnline(P){ return P.engine==='online' || (P.engine!=='phone' && (!window.speechSynthesis || abNoVoice(P.book.lang))); }
 function abVScore(v){ const n = (v.name||'').toLowerCase(); let s = 0; if(/neural|natural|premium|enhanced|wavenet|studio/.test(n)) s += 6; if(/google/.test(n)) s += 3; if(/microsoft/.test(n)) s += 2; if(v.localService===false) s += 1; if(/compact|espeak|festival/.test(n)) s -= 4; return s; }
 function abVoiceList(lang){ const code = (AB_LANG[lang]||'en').slice(0,2).toLowerCase(); return (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v=>(v.lang||'').toLowerCase().startsWith(code)).sort((a,b)=>abVScore(b)-abVScore(a)); }
@@ -17287,7 +17406,7 @@ async function abOpen(id, page, play){
 }
 function abGoto(n, play){
   const P = AB.P; if(!P || !P.pages) return; n = Math.min(Math.max(1, n), P.pages.length); P.tok++; abCancel();
-  P.page = n; P.sents = abSents(P.pages[n-1]||''); P.si = 0; P.playing = !!play; abPosSet(P.id, n); abRenderText(); abCtl();
+  P.page = n; P.sents = abSkipPage(P.book, n) ? [] : abSents(P.pages[n-1]||''); P.si = 0; P.playing = !!play; abPosSet(P.id, n); abRenderText(); abCtl();
   if(play) abSpeak(); else abMedia();
 }
 function abSpeak(){
@@ -17298,25 +17417,38 @@ function abSpeak(){
     return;
   }
   if(P.sleepAt && Date.now()>P.sleepAt){ P.sleepAt = 0; P.sleep = 0; abPause(); abCtl(); showToast('Sleep timer finished'); return; }
+  if(abPremium(P)){
+    const my = P.tok, t0 = Date.now(), txt = abSay(P.sents[P.si], P.book.lang).trim(), nxt = P.sents[P.si+1];
+    abHi(); abWake(true); abMedia();
+    abFetchAudio(txt.slice(0,900), P.book.lang).then(url=>{
+      if(!(AB.P===P && my===P.tok && P.playing)) return;
+      if(nxt) abFetchAudio(abSay(nxt, P.book.lang).trim().slice(0,900), P.book.lang).catch(()=>{});
+      const a = new Audio(url); a.playbackRate = Math.min(2, Math.max(0.5, P.rate)); P.audio = a;
+      a.onended = ()=>{ if(AB.P===P && my===P.tok && P.playing){ abTick((Date.now()-t0)/1000); P.si++; abSpeak(); } };
+      a.onerror = ()=>abPFail(P, my);
+      const pr = a.play(); if(pr && pr.catch) pr.catch(()=>abPFail(P, my));
+    }).catch(()=>abPFail(P, my));
+    return;
+  }
   if(abOnline(P)){
     const my = P.tok, t0 = Date.now(), code = (AB_LANG[P.book.lang]||'en').slice(0,2), a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+code+'&q='+encodeURIComponent(abSay(P.sents[P.si], P.book.lang).trim().slice(0,200)));
     a.playbackRate = Math.min(2, Math.max(0.5, P.rate)); P.audio = a;
     a.onended = ()=>{ if(AB.P===P && my===P.tok && P.playing){ abTick((Date.now()-t0)/1000); P.si++; abSpeak(); } };
-    a.onerror = ()=>{ if(AB.P===P && my===P.tok && P.playing){ P.audio = null; if(window.speechSynthesis){ P.engine = 'phone'; showToast('Online voice is not available - using the phone voice. For the best Urdu: Settings > Text-to-speech > install Urdu.'); abSpeak(); } else { P.playing = false; abCtl(); showToast('No voice is available on this device.'); } } };
+    a.onerror = ()=>{ if(AB.P===P && my===P.tok && P.playing){ P.audio = null; P.onlineFailed = true; if(window.speechSynthesis && !P.phoneFailed){ P.engine = 'phone'; showToast('Online voice is not available - using the phone voice. For the best Urdu: Settings > Text-to-speech > install Urdu.'); abSpeak(); } else { P.playing = false; abCtl(); showToast('No voice worked. Install an Urdu voice: Settings > Text-to-speech > Google > Urdu, then try again.'); } } };
     abHi(); abWake(true); abMedia(); const pr = a.play(); if(pr && pr.catch) pr.catch(()=>{ if(AB.P===P && my===P.tok && P.playing){ a.onerror && a.onerror(); } });
     return;
   }
   const my = P.tok, t0 = Date.now(), u = new SpeechSynthesisUtterance(abSay(P.sents[P.si], P.book.lang)); u.lang = AB_LANG[P.book.lang]||'en-IN'; u.rate = P.rate;
   const v = (speechSynthesis.getVoices()||[]).find(x=>x.voiceURI===P.voiceURI) || abVoiceList(P.book.lang)[0] || abProxyVoice(P.book.lang); if(v){ u.voice = v; u.lang = v.lang; }
   u.onend = ()=>{ if(AB.P===P && my===P.tok && P.playing){ abTick((Date.now()-t0)/1000); P.si++; abSpeak(); } };
-  u.onerror = e=>{ if(AB.P===P && my===P.tok && P.playing && e && e.error && e.error!=='interrupted' && e.error!=='canceled'){ P.playing = false; abCtl(); showToast('Voice error: '+e.error); } };
+  u.onerror = e=>{ if(AB.P===P && my===P.tok && P.playing && e && e.error && e.error!=='interrupted' && e.error!=='canceled'){ if(!P.onlineFailed && /synthesis|voice|language/.test(e.error)){ P.phoneFailed = true; P.engine = 'online'; showToast('Phone voice failed - trying the online voice'); abSpeak(); return; } P.playing = false; abCtl(); showToast('Voice error ('+e.error+'). Install the voice: Settings > Text-to-speech > Google > '+({ur:'Urdu',hi:'Hindi',ar:'Arabic',en:'English'})[P.book.lang]+'.'); } };
   abHi(); speechSynthesis.speak(u); abWake(true); abMedia();
 }
 function abPlay(){ const P = AB.P; if(!P||!P.pages) return; if(P.playing){ abPause(); return; } P.playing = true; P.tok++; abCancel(); abCtl(); abSpeak(); }
 function abPause(){ const P = AB.P; if(!P) return; P.playing = false; P.tok++; abCancel(); abWake(false); abCtl(); }
 function abSeek(d){ const P = AB.P; if(!P) return; const w = P.playing; P.tok++; abCancel(); P.si = Math.min(Math.max(0, P.si+d), Math.max(0,P.sents.length-1)); abHi(); if(w){ P.playing = true; abSpeak(); } }
 function abTap(i){ const P = AB.P; if(!P) return; P.tok++; abCancel(); P.si = i; P.playing = true; abCtl(); abSpeak(); }
-function abSet(k, v){ const P = AB.P; if(!P) return; if(k==='rate'){ P.rate = +v; } else if(k==='voice'){ P.voiceURI = v; } else if(k==='auto'){ P.auto = !!v; } else if(k==='engine'){ P.engine = v; renderApp(); } else if(k==='theme'){ P.theme = v; const w = document.querySelector('.ab-play'); if(w){ w.classList.remove('ab-th-paper','ab-th-sepia','ab-th-night'); w.classList.add('ab-th-'+v); } } else if(k==='fs'){ P.fs = Math.min(30, Math.max(13, P.fs + +v)); const t = document.getElementById('ab-text'); if(t) t.style.fontSize = P.fs+'px'; }
+function abSet(k, v){ const P = AB.P; if(!P) return; if(k==='rate'){ P.rate = +v; } else if(k==='voice'){ P.voiceURI = v; } else if(k==='auto'){ P.auto = !!v; } else if(k==='engine'){ P.engine = v; P.onlineFailed = false; P.phoneFailed = false; P.premiumFailed = false; renderApp(); } else if(k==='theme'){ P.theme = v; const w = document.querySelector('.ab-play'); if(w){ w.classList.remove('ab-th-paper','ab-th-sepia','ab-th-night'); w.classList.add('ab-th-'+v); } } else if(k==='fs'){ P.fs = Math.min(30, Math.max(13, P.fs + +v)); const t = document.getElementById('ab-text'); if(t) t.style.fontSize = P.fs+'px'; }
   abLs('dc:ab-set', JSON.stringify({ rate:P.rate, auto:P.auto, fs:P.fs, voice:P.voiceURI, theme:P.theme, engine:P.engine }));
   if((k==='rate'||k==='voice'||k==='engine') && P.playing){ P.tok++; abCancel(); abSpeak(); } }
 function abSleep(m){ const P = AB.P; if(!P) return; m = String(m); P.sleepAt = 0; P.sleepEnd = false; P.sleep = m; if(m==='page') P.sleepEnd = true; else if(+m>0) P.sleepAt = Date.now()+ +m*60000; showToast(m==='0'?'Sleep timer off':'Sleep timer set'); }
@@ -17330,7 +17462,7 @@ function abMedia(){
 AB.stop = function(){ const P = AB.P; if(P){ P.playing = false; P.tok++; } abCancel(); abWake(false); abStopCam(); };
 
 /* ---------- listener: screens ---------- */
-function abTextHtml(P){ return P.sents.length ? P.sents.map((s,i)=>`<span class="ab-s${i===P.si&&P.playing?' on':''}" id="ab-s${i}" onclick="abTap(${i})">${escapeHtml(s)} </span>`).join('') : '<i style="opacity:.6;">This page has no text.</i>'; }
+function abTextHtml(P){ return P.sents.length ? P.sents.map((s,i)=>`<span class="ab-s${i===P.si&&P.playing?' on':''}" id="ab-s${i}" onclick="abTap(${i})">${escapeHtml(s)} </span>`).join('') : '<i style="opacity:.6;">'+(abSkipPage(P.book,P.page)?'This page is skipped (not part of the reading).':'This page has no text.')+'</i>'; }
 function abRenderText(){
   const P = AB.P, el = document.getElementById('ab-text'); if(!P || !el) return;
   el.innerHTML = abTextHtml(P);
@@ -17359,7 +17491,7 @@ function screenAbooks(){
       <div class="ab-tools"><button id="ab-star" onclick="abBmToggle()">${abIsBm(P)?'★ Saved':'☆ Bookmark'}</button><button onclick="abChapterList()">Chapters</button>${(P.book.pdfKey||P.book.pdfUrl)?`<button onclick="abDownloadPdf('${P.book.id}')">⬇ PDF</button>`:''}<button onclick="abShare()">Share</button><button onclick="document.getElementById('ab-q').focus()">🔍 Search</button></div>
       <input id="ab-q" class="ab-q" placeholder="Search in this book..." oninput="abSearch(this.value)"><div id="ab-sr"></div><div id="ab-bms">${abBmHtml(P)}</div>
       <div class="ab-opts"><label>Speed<select onchange="abSet('rate',this.value)">${[.7,.85,.95,1.1,1.25,1.5,1.8].map(r=>`<option value="${r}" ${r===P.rate?'selected':''}>${r}×</option>`).join('')}</select></label>
-        <label>Voice engine<select onchange="abSet('engine',this.value)"><option value="auto" ${P.engine==='auto'?'selected':''}>Automatic</option><option value="phone" ${P.engine==='phone'?'selected':''}>Phone voice</option><option value="online" ${P.engine==='online'?'selected':''}>Online voice</option></select></label>
+        <label>Voice engine<select onchange="abSet('engine',this.value)"><option value="auto" ${P.engine==='auto'?'selected':''}>Automatic</option><option value="phone" ${P.engine==='phone'?'selected':''}>Phone voice</option>${abTts()?`<option value="premium" ${P.engine==='premium'?'selected':''}>Premium voice (best)</option>`:''}<option value="online" ${P.engine==='online'?'selected':''}>Online voice</option></select></label>
         <label>Voice<select onchange="abSet('voice',this.value)">${abVoiceOpts(P)}</select></label>
         <label>Sleep<select onchange="abSleep(this.value)"><option value="0">Off</option><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="60">60 min</option><option value="page">End of page</option></select></label>
         <label>Theme<select onchange="abSet('theme',this.value)">${[['paper','Paper'],['sepia','Sepia'],['night','Night']].map(x=>`<option value="${x[0]}" ${P.theme===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>
@@ -17426,6 +17558,263 @@ setTimeout(abHashRoute, 1800);
 if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = ()=>{ try{ if(AB.view==='play' && AB.P && AB.P.pages && !AB.P.playing){ const s = document.querySelector('.ab-opts select:nth-of-type(1)'); } }catch(e){} }; }
 I18N["Audio Books"] = { hi:"ऑडियो किताबें", ur:"آڈیو کتابیں" }; I18N["Scan page QR"] = { hi:"पेज का QR स्कैन करें", ur:"صفحے کا QR اسکین کریں" };
 I18N["Scan a QR in your book and listen to that page"] = { hi:"किताब का QR स्कैन करें और सुनें", ur:"کتاب کا QR اسکین کریں اور سنیں" };
+
+/* ===== Invite & Leaderboard: share link, installs (via link), joined accounts, badges ===== */
+const RF = { rows:null, mine:null, tab:'joined', busy:false, lastShare:0 };
+const RF_BADGES = [[5,'🥉','Bronze'],[20,'🥈','Silver'],[50,'🥇','Gold'],[100,'💎','Diamond']];
+function rfLs(k, v){ try{ if(v===undefined) return localStorage.getItem('dc:'+k); if(v===null) localStorage.removeItem('dc:'+k); else localStorage.setItem('dc:'+k, v); }catch(e){} return null; }
+function rfDev(){ let d = rfLs('devid'); if(!d){ d = 'd'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); rfLs('devid', d); } return d; }
+function rfCode(){ return ACCT.user ? ACCT.user.uid.replace(/[^A-Za-z0-9]/g,'').slice(0,6).toUpperCase() : ''; }
+function rfBase(){ try{ return abBase().split('?')[0]; }catch(e){ return location.href.split(/[?#]/)[0]; } }
+function rfLink(){ return rfBase() + '?ref=' + rfCode(); }
+function rfName(){
+  const u = ACCT.user; if(!u) return 'Guest';
+  if(u.displayName) return u.displayName.slice(0,24);
+  const e = (u.email||''); if(/@phone\.deencompanion\.app$/.test(e)){ const d = e.split('@')[0]; return '+'+d.slice(0,2)+' ****'+d.slice(-3); }
+  const n = e.split('@')[0] || 'Member'; return n.slice(0,2)+'***'+n.slice(-1);
+}
+/* record that this device came from someone's link (once per device) */
+async function rfBoot(){
+  try{
+    const m = /[?&]ref=([A-Za-z0-9]{4,10})/.exec(location.search+location.hash); if(m && !rfLs('ref-by')) rfLs('ref-by', m[1].toUpperCase());
+    const by = rfLs('ref-by'); if(!by || !acctOn() || rfLs('ref-sent')) return;
+    await acctInit(); if(!ACCT.db) return;
+    const ref = ACCT.db.collection('refEvents').doc(rfDev()), d = await ref.get();
+    if(!d.exists) await ref.set({ code:by, at:Date.now(), joined:false });
+    rfLs('ref-sent', '1');
+  }catch(e){ console.warn('ref boot', e); }
+}
+async function rfAfterLogin(){
+  try{
+    if(!ACCT.user || !ACCT.db) return;
+    const code = rfCode(), by = rfLs('ref-by');
+    const mine = ACCT.db.collection('refs').doc(code), d = await mine.get();
+    if(!d.exists) await mine.set({ uid:ACCT.user.uid, name:rfName(), shares:0, ts:Date.now() });
+    if(by && by!==code && !rfLs('ref-joined')){
+      const ev = ACCT.db.collection('refEvents').doc(rfDev()), e = await ev.get();
+      if(!e.exists) await ev.set({ code:by, at:Date.now(), joined:false });
+      const e2 = await ev.get(); if(e2.exists && e2.data().joined===false) await ev.update({ joined:true, uid:ACCT.user.uid });
+      rfLs('ref-joined', '1');
+    }
+  }catch(e){ console.warn('ref login', e); }
+}
+const __acctPullRf = acctPull;
+acctPull = async function(){ await __acctPullRf.apply(this, arguments); rfAfterLogin(); };
+window.addEventListener('load', ()=>setTimeout(rfBoot, 2500));
+
+async function rfLoad(){
+  if(!acctOn()){ RF.rows = null; return; }
+  RF.busy = true; try{ renderApp(); }catch(e){}
+  try{
+    await acctInit();
+    const [rs, es] = await Promise.all([ ACCT.db.collection('refs').limit(500).get(), ACCT.db.collection('refEvents').limit(3000).get() ]);
+    const by = {}; rs.forEach(d=>{ const v = d.data(); by[d.id] = { code:d.id, name:v.name||'Member', shares:v.shares||0, opens:0, joined:0, uid:v.uid }; });
+    es.forEach(d=>{ const v = d.data(), r = by[v.code]; if(!r) return; r.opens++; if(v.joined) r.joined++; });
+    RF.rows = Object.values(by);
+  }catch(e){ RF.rows = []; RF.err = e.code||e.message; }
+  RF.busy = false; try{ if(appScreen.name==='invite') renderApp(); }catch(e){}
+}
+function rfSorted(){
+  const k = RF.tab, rows = (RF.rows||[]).slice();
+  const f = { joined:r=>r.joined*1e6+r.opens*1e3+r.shares, opens:r=>r.opens*1e6+r.joined*1e3+r.shares, shares:r=>r.shares*1e6+r.joined*1e3+r.opens };
+  return rows.filter(r=>r.shares||r.opens||r.joined).sort((a,b)=>f[k](b)-f[k](a));
+}
+const RF_DEMO = [['Ay***d',48,31,22],['Fa***a',40,24,15],['+91 ****210',33,18,11],['Za***r',27,12,9],['Mo***n',20,9,6]];
+async function rfShare(){
+  if(!acctOn()){ showToast('Invite works as soon as Firebase is connected'); return; }
+  if(!ACCT.user){ acctInit(); acctModal('up', 'Create a free account to get your invite link and join the leaderboard.'); return; }
+  const t = 'Assalamu alaikum! I use '+(document.title||'Deen Companion')+' for Quran, prayer times, Sawab Bank and Audio Books. Install it free:\n'+rfLink();
+  try{ if(navigator.share) await navigator.share({ text:t }); else window.open('https://wa.me/?text='+encodeURIComponent(t), '_blank'); }catch(e){ return; }
+  if(Date.now()-RF.lastShare > 60000){
+    RF.lastShare = Date.now();
+    try{ await ACCT.db.collection('refs').doc(rfCode()).set({ uid:ACCT.user.uid, name:rfName(), shares:firebase.firestore.FieldValue.increment(1) }, { merge:true }); }catch(e){}
+    rfLoad();
+  }
+}
+async function rfCopy(){ try{ await navigator.clipboard.writeText(rfLink()); showToast('Link copied'); }catch(e){ prompt('Copy your link', rfLink()); } }
+async function rfRename(){
+  if(!ACCT.user) return; const n = (prompt('Name to show on the leaderboard', rfName())||'').trim().slice(0,24); if(!n) return;
+  try{ await ACCT.db.collection('refs').doc(rfCode()).set({ uid:ACCT.user.uid, name:n }, { merge:true }); showToast('Saved'); rfLoad(); }catch(e){ showToast('Could not save'); }
+}
+function rfBadge(j){ let cur = null, nxt = RF_BADGES[0]; RF_BADGES.forEach((b,i)=>{ if(j>=b[0]){ cur = b; nxt = RF_BADGES[i+1]||null; } }); return { cur, nxt }; }
+function screenInvite(){
+  const head = `<div class="topbar"><button class="iconbtn" onclick="goHome()">${icon('chevronLeft',22)}</button><h1>Invite &amp; Win</h1><div style="width:22px;"></div></div>`;
+  const live = acctOn(), me = (RF.rows||[]).find(r=>ACCT.user && r.code===rfCode()) || { shares:0, opens:0, joined:0 };
+  const bd = rfBadge(me.joined), prize = (DATA.settings||{}).refPrize || '';
+  let rows = live ? rfSorted() : RF_DEMO.map((r,i)=>({ code:'x'+i, name:r[0], joined:r[1], opens:r[2], shares:r[3] }));
+  if(!live){ const t = RF.tab; rows = rows.sort((a,b)=>b[t]-a[t]); }
+  const podium = rows.slice(0,3), medal = ['🥇','🥈','🥉'];
+  const num = r=>r[RF.tab];
+  const hero = `<div class="rf-hero"><div class="rf-t">Your invites</div>
+    <div class="rf-stats"><div><b>${me.shares}</b><span>Shares</span></div><div><b>${me.opens}</b><span>Installs via link</span></div><div><b>${me.joined}</b><span>Joined</span></div></div>
+    <div class="rf-bd">${bd.cur?`<span class="rf-chip">${bd.cur[1]} ${bd.cur[2]}</span>`:'<span class="rf-chip">No badge yet</span>'}${bd.nxt?`<div class="rf-prog"><i style="width:${Math.min(100,me.joined/bd.nxt[0]*100)}%"></i></div><small>${bd.nxt[0]-me.joined} more to ${bd.nxt[1]} ${bd.nxt[2]}</small>`:'<small>Top badge reached 🎉</small>'}</div>
+    ${ACCT.user?`<div class="rf-link"><span>${escapeHtml(rfLink())}</span><button onclick="rfCopy()">Copy</button></div>`:''}
+    <button class="rf-go" onclick="rfShare()">${icon('share',18,'#0B231D')} ${ACCT.user?'Share my link':'Sign in to get my link'}</button></div>`;
+  const tabs = `<div class="rf-tabs">${[['joined','Joined'],['opens','Installs'],['shares','Shares']].map(([k,l])=>`<button class="${RF.tab===k?'on':''}" onclick="RF.tab='${k}';renderApp()">${l}</button>`).join('')}</div>`;
+  const pod = podium.length ? `<div class="rf-pod">${[1,0,2].filter(i=>podium[i]).map(i=>`<div class="rf-p rf-p${i}"><div class="rf-m">${medal[i]}</div><b>${escapeHtml(podium[i].name)}</b><span>${num(podium[i])}</span></div>`).join('')}</div>` : '';
+  const list = rows.slice(3, 30).map((r,i)=>`<div class="rf-row ${ACCT.user&&r.code===rfCode()?'me':''}"><i>${i+4}</i><b>${escapeHtml(r.name)}</b><span>${r.joined} joined · ${r.opens} installs · ${r.shares} shares</span></div>`).join('');
+  return head + `<div class="scroll" style="padding:14px 18px 90px;">
+    ${live?'':'<div class="qv-warn" style="margin:0 0 12px;">Preview: sample names. The real leaderboard starts as soon as the admin connects Firebase.</div>'}
+    ${prize?`<div class="rf-prize">🎁 ${escapeHtml(prize)}</div>`:''}
+    ${hero}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;"><h3 style="margin:0;font-size:16px;">Leaderboard</h3>${ACCT.user?`<button class="pn-mini" onclick="rfRename()">Edit my name</button>`:''}</div>
+    ${tabs}
+    ${RF.busy?'<div style="text-align:center;color:var(--muted);padding:20px;">Loading...</div>':(rows.length?pod+`<div class="rf-list">${list}</div>`:'<div style="text-align:center;color:var(--muted);padding:24px;font-size:13px;">No one is on the board yet. Share your link and be first!</div>')}
+    ${RF.err?`<div class="qv-warn" style="margin-top:10px;">Could not load the board (${escapeHtml(RF.err)}). The admin must paste the latest Firebase rules (Admin → Firebase → Rules).</div>`:''}
+    <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:14px;"><b>How it counts:</b> <b>Installs</b> = new phones that opened the app from your link. <b>Joined</b> = those who then created an account. Each phone counts once, and your own phone never counts. <b>Shares</b> = times you tapped Share (at most once a minute).</div></div>`;
+}
+const __openScreenRf = openScreen;
+openScreen = function(name){ if(name==='invite'){ const r = __openScreenRf.apply(this, arguments); if(acctOn()){ acctInit(); rfLoad(); } return r; } return __openScreenRf.apply(this, arguments); };
+try{ FEAT_GROUPS[1].items.push(['invite','Invite & Leaderboard']); FEAT_ALL.push('invite'); }catch(e){}
+
+/* admin: prize text + full board */
+function adminInvite(){
+  const inp = 'width:100%;padding:11px;border:1.5px solid var(--border);border-radius:12px;margin:6px 0 10px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);';
+  const rows = rfSorted();
+  return `<div class="ba-card" style="max-width:640px;"><b style="font-size:16px;">Invite &amp; Leaderboard</b>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:6px 0;">Prize / message shown on top of the leaderboard (leave empty to hide).</div>
+    <input id="rf-prize" style="${inp}" maxlength="140" placeholder="e.g. Top 3 inviters this month win a free Umrah guide" value="${escapeHtml((DATA.settings||{}).refPrize||'')}">
+    <button class="btn-primary" onclick="DATA.settings=DATA.settings||{};DATA.settings.refPrize=document.getElementById('rf-prize').value.trim();persistData();showToast('Saved')">Save</button></div>
+    <div class="ba-card" style="max-width:640px;margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;"><b>Top inviters</b><button class="pn-mini" onclick="rfLoad().then(()=>renderAdmin())">Refresh</button></div>
+    ${!acctOn()?'<div style="color:var(--muted);font-size:13px;margin-top:8px;">Connect Firebase to see the board.</div>':(rows.length?rows.slice(0,50).map((r,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--border);font-size:13px;"><span>${i+1}. <b>${escapeHtml(r.name)}</b> <small style="color:var(--muted);">${r.code}</small></span><span>${r.joined} joined · ${r.opens} installs · ${r.shares} shares</span></div>`).join(''):'<div style="color:var(--muted);font-size:13px;margin-top:8px;">Nothing yet. Tap Refresh.</div>')}</div>`;
+}
+try{ ADMIN_NAV.splice(ADMIN_NAV.findIndex(n=>n.id==='vault'), 0, { id:'invite', label:'Invite board', ic:'users' }); }catch(e){}
+
+/* ===== Install the app: persistent install bar (until installed), guide, APK link ===== */
+const IN = { evt:null, installed:false, ready:false };
+function inLs(k, v){ try{ if(v===undefined) return localStorage.getItem('dc:'+k); localStorage.setItem('dc:'+k, v); }catch(e){} return null; }
+function inIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
+function inAndroid(){ return /android/i.test(navigator.userAgent); }
+function inStandalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone===true || /[?&]source=pwa/.test(location.search); }catch(e){ return false; } }
+function inInApk(){ try{ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }catch(e){ return false; } }
+function inApkUrl(){ return String(((DATA.settings||{}).apkUrl)||'').trim(); }
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); IN.evt = e; inBarRender(); });
+window.addEventListener('appinstalled', ()=>{ IN.evt = null; IN.installed = true; inLs('installed','1'); inBarRender(); showToast('App installed. Open it from your home screen.'); });
+async function inCheck(){
+  if(inStandalone() || inInApk()){ inLs('installed','1'); IN.installed = true; }
+  else {
+    IN.installed = inLs('installed')==='1';
+    try{ if(navigator.getInstalledRelatedApps){ const a = await navigator.getInstalledRelatedApps(); if(a && a.length){ IN.installed = true; inLs('installed','1'); } else if(IN.installed){ IN.installed = false; inLs('installed','0'); } } }catch(e){}
+  }
+  IN.ready = true; inBarRender();
+}
+function inBarRender(){
+  let bar = document.getElementById('in-bar');
+  const show = IN.ready && !IN.installed && !inStandalone() && !inInApk() && ((DATA.settings||{}).installBar!==false) && !(typeof adminMode!=='undefined' && adminMode);
+  if(!show){ if(bar) bar.remove(); return; }
+  if(!bar){ bar = document.createElement('div'); bar.id = 'in-bar'; document.body.appendChild(bar); }
+  const nm = (typeof brand==='function' ? brand().name : '') || 'Deen Companion';
+  const apk = inApkUrl() && inAndroid();
+  bar.innerHTML = apk
+    ? `<img src="icon-192.png" alt="" onerror="this.style.display='none'"><span><b>Get the ${escapeHtml(nm)} app</b><small>Free Android app · <u onclick="inMarkInstalled()">Already installed</u></small></span><button onclick="inInstall()">Install</button>`
+    : `<img src="icon-192.png" alt="" onerror="this.style.display='none'"><span><b>Install ${escapeHtml(nm)}</b><small>Works like a real app. Free, no store needed.</small></span><button onclick="inInstall()">Install</button>`;
+}
+function inMarkInstalled(){ IN.installed = true; inLs('installed','1'); inBarRender(); }
+function inApkDownload(){
+  const a = document.createElement('a'); a.href = inApkUrl(); a.download = 'deen-companion.apk'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  const st = (n,t)=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:9px 0;"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:var(--forest,#1B6B52);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;">${n}</span><span style="font-size:14px;line-height:1.55;">${t}</span></div>`;
+  document.getElementById('modal-content').innerHTML = `<div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px;"><h3 style="margin:0;">Downloading the app...</h3><button class="iconbtn" onclick="closeModal()">${icon('close',20)}</button></div><div class="modal-body" style="padding:6px 20px 20px;">
+    ${st(1,'When the download finishes, tap <b>Open</b> on the notification (or open it from <b>Downloads</b>).')}${st(2,'If Android asks, turn on <b>Allow from this source</b> (Install unknown apps), then go back.')}${st(3,'Tap <b>Install</b>, then <b>Open</b>.')}
+    <button class="btn-primary" style="width:100%;margin-top:12px;" onclick="inMarkInstalled();closeModal();">I have installed it</button>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6;">Download did not start? <a href="${escapeHtml(inApkUrl())}" style="color:var(--forest);font-weight:700;">Tap here</a>.</div></div>`;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+async function inInstall(){
+  if(inApkUrl() && inAndroid()){ inApkDownload(); return; }
+  if(IN.evt){ try{ IN.evt.prompt(); const r = await IN.evt.userChoice; IN.evt = null; if(r && r.outcome==='accepted'){ IN.installed = true; inLs('installed','1'); inBarRender(); } }catch(e){} return; }
+  inGuide();
+}
+function inGuide(){
+  const apk = inApkUrl(), ios = inIOS(), step = (n,t)=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:9px 0;"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:var(--forest,#1B6B52);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;">${n}</span><span style="font-size:14px;line-height:1.55;">${t}</span></div>`;
+  const body = ios
+    ? step(1,'Open this page in <b>Safari</b> (not inside another app).')+step(2,'Tap the <b>Share</b> button (square with an arrow).')+step(3,'Scroll and tap <b>Add to Home Screen</b>, then <b>Add</b>.')
+    : step(1,'Open this page in <b>Chrome</b>.')+step(2,'Tap the <b>⋮ menu</b> (top right).')+step(3,'Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.');
+  const html = `<div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px;"><h3 style="margin:0;">Install the app</h3><button class="iconbtn" onclick="closeModal()">${icon('close',20)}</button></div><div class="modal-body" style="padding:6px 20px 20px;">${body}
+    ${apk && !ios ? `<a class="btn-primary" href="${escapeHtml(apk)}" style="display:block;text-align:center;text-decoration:none;margin-top:14px;" download>⬇ Download Android app (APK)</a><div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6;">After downloading, open the file. If Android asks, allow "Install unknown apps" for your browser.</div>`:''}
+    <div style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6;">If you do not see the option, the page must be opened from its https web address (not from a file or inside another app).</div></div>`;
+  document.getElementById('modal-content').innerHTML = html; document.getElementById('modal-overlay').classList.add('show');
+}
+/* keep the manifest a real file (needed for install / APK); only swap in a branded copy when the admin renamed the app */
+brandManifest = async function(b){
+  try{
+    const link = document.querySelector('link[rel="manifest"]'); if(!link) return;
+    if(!IN.mf){ IN.mf = link.getAttribute('href'); }
+    const base = location.href.split(/[?#]/)[0].replace(/[^/]*$/, ''), def = (b.name||'')==='Deen Companion' && !b.logo;
+    if(def){ link.setAttribute('href', IN.mf); return; }
+    const m = { name:b.name, short_name:b.name.length>12 ? b.name.slice(0,12) : b.name, description:b.tagline||'', start_url:base+'index.html', scope:base, id:base, display:'standalone', orientation:'portrait', background_color:'#0B231D', theme_color:'#0B231D',
+      icons:[{ src:base+'icon-192.png', sizes:'192x192', type:'image/png', purpose:'any' },{ src:base+'icon-512.png', sizes:'512x512', type:'image/png', purpose:'any' },{ src:base+'icon-512-maskable.png', sizes:'512x512', type:'image/png', purpose:'maskable' }] };
+    if(b.logo){ const ic = await logoIcons(b.logo); if(ic) m.icons = ic; }
+    link.setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(m)));
+  }catch(e){}
+};
+function adminInstall(){
+  const inp = 'width:100%;padding:11px;border:1.5px solid var(--border);border-radius:12px;margin:6px 0 10px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);';
+  const on = (DATA.settings||{}).installBar!==false;
+  return `<div class="ba-card" style="max-width:640px;"><b style="font-size:16px;">Install &amp; Android app</b>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:6px 0 10px;">Visitors on the website see an <b>Install</b> bar until they install the app. Once installed (or opened from the home screen) the bar disappears.</div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:10px;"><input type="checkbox" ${on?'checked':''} onchange="DATA.settings=DATA.settings||{};DATA.settings.installBar=this.checked;persistData();inBarRender();"> Show the Install bar on the website</label>
+    <div style="font-size:12.5px;color:var(--muted);">Android APK download link (optional). Upload your APK to GitHub Releases or Drive and paste the direct link. A "Download Android app" button then appears in the install guide.</div>
+    <input id="apk-url" style="${inp}" placeholder="https://github.com/you/repo/releases/download/v1/app.apk" value="${escapeHtml(inApkUrl())}">
+    <button class="btn-primary" onclick="DATA.settings=DATA.settings||{};DATA.settings.apkUrl=document.getElementById('apk-url').value.trim();persistData();showToast('Saved')">Save</button></div>`;
+}
+try{ ADMIN_NAV.splice(ADMIN_NAV.findIndex(n=>n.id==='invite'), 0, { id:'install', label:'Install &amp; APK', ic:'download' }); }catch(e){}
+window.addEventListener('load', ()=>setTimeout(inCheck, 5500));
+installApp = function(){ inInstall(); };
+
+/* ===== Native Android app: azaan reminders that ring even when the app is closed ===== */
+const NAT = { perm:null, last:0, msg:'', n:0, sound:null };
+function natLN(){ try{ return window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications || null; }catch(e){ return null; } }
+function natPrayerTimes(day){   // [{name, at:Date}] for one day, using the same engine and tune as the screen
+  const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+day); let list = null;
+  try{
+    if(tqActive()){ const t = tqTimes(userLocation.lat, userLocation.lon, d), f = x=>x==null?null:tqMin2s(x); list = [['Fajr',f(t.Fajr)],['Zuhr',f(t.Dhuhr)],['Asr',f(t.Asr)],['Maghrib',f(t.Maghrib)],['Isha',f(t.Isha)]].map(([n,s])=>[n,s&&tuneTime(s, prayerTune[n])]); }
+  }catch(e){}
+  if(!list){ list = getPrayerList().filter(p=>/^(Fajr|Zuhr|Asr|Maghrib|Isha)$/.test(p.name)).map(p=>[p.name,p.time]); }   // today's times repeated; refreshed whenever the app opens
+  return list.filter(x=>x[1] && /\d/.test(x[1])).map(([n,s])=>{ const m = parseTimeToMinutes(s), at = new Date(d); at.setHours(Math.floor(m/60), m%60, 0, 0); return { name:n, at }; });
+}
+async function natSchedule(force){
+  const LN = natLN(); if(!LN) return;
+  if(!force && Date.now()-NAT.last < 20000) return; NAT.last = Date.now();
+  try{
+    let p = await LN.checkPermissions(); if(p.display!=='granted'){ p = await LN.requestPermissions(); }
+    NAT.perm = p.display; if(p.display!=='granted'){ NAT.msg = 'Notifications are blocked. Allow them in phone Settings > Apps > this app > Notifications.'; return; }
+    try{ if(LN.checkExactNotificationSetting){ const e = await LN.checkExactNotificationSetting(); NAT.exact = e.exact_alarm; } }catch(e){}
+    if(NAT.sound===null){ try{ const r = await fetch('native.json'); NAT.sound = !!(await r.json()).azaan; }catch(e){ NAT.sound = false; } }
+    try{ await LN.createChannel({ id:NAT.sound?'azaan2':'azaan', name:'Azaan / prayer time', description:'Prayer time reminders', importance:5, visibility:1, vibration:true, lights:true, ...(NAT.sound?{ sound:'azaan.mp3' }:{}) }); }catch(e){}
+    const pend = await LN.getPending(); if(pend.notifications && pend.notifications.length) await LN.cancel({ notifications:pend.notifications.map(n=>({ id:n.id })) });
+    const items = [], now = Date.now(); let id = 100;
+    for(let day=0; day<7; day++) natPrayerTimes(day).forEach(x=>{ id++; if(x.at.getTime()>now+5000 && prayerAlerts[x.name]!==false) items.push({ id, title:x.name+' time', body:'It is time for '+x.name+' prayer.', schedule:{ at:x.at, allowWhileIdle:true }, channelId:NAT.sound?'azaan2':'azaan', ongoing:false, autoCancel:true }); });
+    items.sort((a,b)=>a.schedule.at-b.schedule.at); const list = items.slice(0,60);
+    if(list.length) await LN.schedule({ notifications:list });
+    NAT.n = list.length; NAT.msg = list.length ? 'Scheduled '+list.length+' prayer reminders (next 7 days).' : 'No prayer is switched on. Turn on the bell next to a prayer.';
+  }catch(e){ NAT.msg = 'Could not schedule: '+(e.message||e); }
+  try{ if(typeof renderApp==='function' && appScreen && /^(settings|prayer|more|account)/.test(appScreen.name||'')) renderApp(); }catch(e){}
+}
+async function natTest(){
+  const LN = natLN(); if(!LN){ showToast('This works inside the Android app'); return; }
+  try{ let p = await LN.checkPermissions(); if(p.display!=='granted') p = await LN.requestPermissions(); if(p.display!=='granted'){ showToast('Allow notifications first'); return; }
+    await natSchedule(true);
+    await LN.schedule({ notifications:[{ id:99, title:'Azaan test', body:'If you hear this with the app closed, azaan reminders work.', schedule:{ at:new Date(Date.now()+10000), allowWhileIdle:true }, channelId:NAT.sound?'azaan2':'azaan' }] });
+    showToast('Close the app now. A test azaan arrives in 10 seconds.'); }catch(e){ showToast('Test failed: '+(e.message||e)); }
+}
+async function natExact(){ const LN = natLN(); try{ if(LN && LN.changeExactNotificationSetting) await LN.changeExactNotificationSetting(); }catch(e){} }
+function natCardHtml(){
+  const LN = natLN();
+  if(!LN){
+    return `<div class="field"><label>Azaan when the app is closed</label><div style="font-size:12px;color:var(--muted);line-height:1.6;">A website cannot ring at prayer time when it is closed. <b>Install the Android app</b> and it will ring on time, even with the phone locked.</div>${typeof inInstall==='function' && !inStandalone() ? '<button class="btn-primary" style="margin-top:8px;" onclick="inInstall()">Install the app</button>':''}</div>`;
+  }
+  return `<div class="field"><label>Azaan when the app is closed</label>
+    <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px;">${escapeHtml(NAT.msg || 'Reminders are set automatically for the next 7 days and refreshed each time you open the app.')}</div>
+    ${NAT.exact===false?`<div class="qv-warn" style="margin:0 0 8px;">Android needs "Alarms &amp; reminders" permission to ring exactly on time. <u onclick="natExact()">Allow it</u></div>`:''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-primary" onclick="natSchedule(true).then(()=>showToast(NAT.msg))">Refresh reminders</button><button class="btn-ghost" onclick="natTest()">Test in 10 seconds</button></div>
+    <div style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;">If your phone is Xiaomi, Oppo, Vivo, Realme or Samsung: open Settings &gt; Apps &gt; this app &gt; Battery and choose <b>Unrestricted</b> (and turn on <b>Autostart</b> if shown). Otherwise the phone may block the reminder.</div></div>`;
+}
+const __azsHtml = azaanSettingsHtml;
+azaanSettingsHtml = function(){ return __azsHtml.apply(this, arguments) + natCardHtml(); };
+const __persistLocNat = persistLocation;
+persistLocation = function(){ const r = __persistLocNat.apply(this, arguments); setTimeout(()=>natSchedule(true), 800); return r; };
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') natSchedule(); });
+window.addEventListener('load', ()=>setTimeout(()=>natSchedule(true), 4000));
 
 
 </script>
